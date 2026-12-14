@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Reflection on overseas learning experiences in Danang, Hanoi, Chongqing and Taipei." name="description"/><title>Stepping Beyond Borders | Xuan Min Oh</title><style>
+:root {
+ --bg: #f7f4ef;
+ --surface: #fffdf9;
+ --surface-2: #f0ebe4;
+ --text: #1f2328;
+ --muted: #62676f;
+ --line: #d9d2c8;
+ --accent: #8b1f3a;
+ --accent-2: #b46a4c;
+ --ink: #2f1a20;
+ --max: 1160px;
+ --shadow: 0 14px 40px rgba(39, 26, 29, 0.08);
+ --radius: 24px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+ margin: 0;
+ font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.7;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.skip-link {
+ position: absolute; left: -9999px; top: auto;
+}
+.skip-link:focus {
+ left: 18px; top: 18px; z-index: 9999;
+ background: #fff; padding: 10px 14px; border-radius: 8px;
+}
+
+.site-header {
+ position: sticky; top: 0; z-index: 1000;
+ backdrop-filter: blur(14px);
+ background: rgba(247, 244, 239, 0.90);
+ border-bottom: 1px solid rgba(139, 31, 58, 0.10);
+}
+.nav-wrap {
+ max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+ display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.brand { text-decoration: none; font-weight: 800; letter-spacing: -0.02em; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a {
+ text-decoration: none; color: #3f4348; font-size: 0.92rem; font-weight: 650;
+ padding: 8px 11px; border-radius: 999px;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { background: #fff; color: var(--accent); }
+
+main { overflow: hidden; }
+.container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+.hero { padding: 88px 0 64px; position: relative; }
+.hero::before {
+ content: ""; position: absolute; inset: -200px auto auto 58%; width: 520px; height: 520px;
+ background: radial-gradient(circle, rgba(139,31,58,.16), transparent 66%); pointer-events:none;
+}
+.eyebrow {
+ text-transform: uppercase; letter-spacing: .16em; font-size: .74rem; font-weight: 800;
+ color: var(--accent); margin-bottom: 14px;
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.035em; margin-top: 0; }
+h1 { font-size: clamp(3rem, 7vw, 6.3rem); max-width: 950px; margin-bottom: 20px; }
+.hero .subtitle { font-size: clamp(1.2rem, 2.2vw, 1.75rem); color: var(--muted); max-width: 760px; margin-bottom: 28px; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+.btn {
+ display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none;
+ padding: 12px 18px; border-radius:999px; font-weight:750; border:1px solid var(--line);
+ background:#fff; transition: .2s ease;
+}
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn:hover { transform: translateY(-1px); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+
+.quote-card {
+ margin-top: 54px; border-left: 4px solid var(--accent); padding: 18px 24px;
+ background: rgba(255,255,255,.55); border-radius: 0 18px 18px 0; max-width: 900px;
+}
+.quote-card p { font-size: clamp(1.2rem, 2vw, 1.65rem); margin:0; font-weight:650; }
+
+.section { padding: 78px 0; }
+.section.alt { background: var(--surface-2); }
+.section-title { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:34px; }
+.section-title h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 0; }
+.section-title p { max-width:620px; color:var(--muted); margin:0; }
+
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.card {
+ background: var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+ padding: 28px; box-shadow: var(--shadow);
+}
+.card .kicker { color:var(--accent); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.card h3 { font-size:1.65rem; margin:10px 0 12px; }
+.card p { color:var(--muted); }
+.card a.more { color:var(--accent); font-weight:800; text-decoration:none; }
+
+.photo-placeholder {
+ aspect-ratio: 16/10; border-radius:18px; border:1.5px dashed #b9aea3; background:
+  linear-gradient(135deg, rgba(139,31,58,.06), rgba(180,106,76,.06));
+ display:flex; align-items:center; justify-content:center; text-align:center; padding:28px;
+ color:#746d66; font-weight:650; margin-bottom:20px;
+}
+
+.prose { max-width: 820px; }
+.prose p { font-size: 1.06rem; }
+.lede { font-size: clamp(1.15rem, 2vw, 1.45rem) !important; color:#35383d; }
+
+.timeline { position:relative; margin-top: 30px; }
+.timeline::before { content:""; position:absolute; left:17px; top:0; bottom:0; width:2px; background:var(--line); }
+.timeline-item { position:relative; padding-left:58px; margin-bottom:38px; }
+.timeline-dot { position:absolute; left:8px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--accent); border:5px solid var(--bg); box-shadow:0 0 0 1px var(--accent); }
+.timeline-item h3 { margin-bottom:6px; font-size:1.45rem; }
+.timeline-item .meta { color:var(--accent); font-weight:800; font-size:.9rem; }
+.timeline-item p { margin-top:8px; color:var(--muted); max-width:820px; }
+
+.story-hero { padding:70px 0 28px; }
+.story-hero h1 { font-size:clamp(2.7rem, 6vw, 5.4rem); }
+.story-hero .story-intro { max-width:800px; font-size:1.25rem; color:var(--muted); }
+
+.story-grid { display:grid; grid-template-columns:minmax(0, 1.55fr) minmax(280px,.65fr); gap:42px; align-items:start; }
+.story-block { padding: 28px 0; border-top:1px solid var(--line); }
+.story-block:first-child { border-top:none; }
+.story-block h2 { font-size:2rem; margin-bottom:12px; }
+.story-block h3 { font-size:1.35rem; margin-top:26px; }
+.story-block p { font-size:1.05rem; }
+.callout {
+ padding:22px 24px; background:#fff; border:1px solid var(--line); border-radius:18px; margin:24px 0;
+}
+.callout strong { color:var(--accent); }
+
+.sidebar { position:sticky; top:92px; }
+.sidebar .card { box-shadow:none; }
+.tag-wrap { display:flex; flex-wrap:wrap; gap:8px; }
+.tag { background:#f2e6e9; color:var(--ink); border-radius:999px; padding:6px 10px; font-size:.82rem; font-weight:750; }
+.artifact-list { padding-left:18px; color:var(--muted); }
+.artifact-list li { margin:7px 0; }
+
+.vsk-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.vsk { padding:28px; border-radius:22px; background:#fff; border:1px solid var(--line); }
+.vsk .num { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:900; }
+.vsk h3 { margin:8px 0; font-size:1.55rem; }
+.vsk p { color:var(--muted); margin-bottom:0; }
+
+.footer { padding:48px 0 56px; border-top:1px solid var(--line); }
+.footer-grid { display:flex; justify-content:space-between; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+.footer p { color:var(--muted); max-width:640px; margin:0; }
+.footer-links { display:flex; gap:14px; flex-wrap:wrap; }
+.footer-links a { color:var(--accent); font-weight:750; }
+
+.notice {
+ background:#fff7e6; border:1px solid #ead7a8; border-radius:14px; padding:14px 16px; color:#6b5730;
+ font-size:.92rem; margin-top:20px;
+}
+
+@media (max-width: 900px) {
+ .grid-3, .vsk-grid { grid-template-columns:1fr; }
+ .story-grid { grid-template-columns:1fr; }
+ .sidebar { position:static; }
+ .section-title { align-items:start; flex-direction:column; }
+ .nav-links { display:none; }
+ h1 { font-size: clamp(2.8rem, 13vw, 4.8rem); }
+}
+
+@media (max-width: 560px) {
+ .container { width:min(var(--max), calc(100% - 28px)); }
+ .hero { padding-top:58px; }
+ .section { padding:58px 0; }
+ .card { padding:22px; }
+}
+
+
+/* v2: compact hub-and-spoke homepage + journey map */
+.home-page, .journey-page { min-height: 100vh; }
+.home-main { min-height: calc(100vh - 69px); display: flex; align-items: center; }
+.home-shell { display:grid; grid-template-columns:minmax(0,.88fr) minmax(520px,1.12fr); gap: clamp(42px,6vw,84px); align-items:center; padding-top:42px; padding-bottom:42px; }
+.home-intro h1 { font-size:clamp(3.2rem,6vw,6.2rem); margin-bottom:14px; }
+.home-subtitle { font-size:clamp(1.15rem,1.8vw,1.55rem); color:var(--accent); font-weight:750; margin:0 0 24px; }
+.home-copy { max-width:660px; font-size:1.08rem; margin:0 0 12px; }
+.home-copy.muted { color:var(--muted); }
+.compact-actions { margin-top:24px; }
+
+.journey-preview { background:var(--surface); border:1px solid var(--line); border-radius:30px; padding:30px; box-shadow:var(--shadow); }
+.preview-heading { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:16px; }
+.preview-heading h2 { margin:0; font-size:clamp(1.8rem,2.6vw,2.6rem); }
+.preview-note { color:var(--muted); font-size:.82rem; white-space:nowrap; }
+.storyline { display:grid; gap:8px; }
+.storyline-item { display:grid; grid-template-columns:44px 1fr 28px; align-items:center; gap:12px; text-decoration:none; border:1px solid transparent; border-radius:16px; padding:13px 14px; transition:.18s ease; background:#fbf9f5; }
+.storyline-item:hover { transform:translateX(4px); border-color:rgba(139,31,58,.22); background:#fff; box-shadow:0 8px 22px rgba(39,26,29,.07); }
+.story-no { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#efe4e7; color:var(--accent); font-size:.72rem; font-weight:900; }
+.storyline-item.origin .story-no, .storyline-item.final .story-no { background:var(--accent); color:#fff; }
+.story-content { display:flex; flex-direction:column; min-width:0; }
+.story-content strong { font-size:1rem; }
+.story-content small { color:var(--muted); white-space:normal; }
+.story-arrow { color:var(--accent); font-size:1.2rem; text-align:right; }
+
+.journey-main { min-height:calc(100vh - 69px); display:flex; align-items:center; }
+.journey-shell { padding-top:42px; padding-bottom:42px; }
+.journey-title { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:34px; margin-bottom:38px; }
+.journey-title h1 { font-size:clamp(2.8rem,5vw,5.3rem); margin:0; }
+.journey-title p { color:var(--muted); font-size:1.1rem; margin:0; max-width:620px; }
+.journey-map { display:flex; align-items:stretch; gap:0; margin-bottom:30px; }
+.journey-node { flex:1; min-width:0; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px 18px; display:flex; flex-direction:column; justify-content:center; min-height:138px; transition:.18s ease; }
+.journey-node:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(139,31,58,.28); }
+.journey-node strong { font-size:1.18rem; margin:4px 0; }
+.journey-node small { color:var(--muted); line-height:1.35; }
+.node-year { text-transform:uppercase; letter-spacing:.1em; font-size:.68rem; font-weight:900; color:var(--accent); }
+.node-origin, .node-final { background:#2f1a20; color:#fff; border-color:#2f1a20; }
+.node-origin small, .node-final small { color:rgba(255,255,255,.7); }
+.node-origin .node-year, .node-final .node-year { color:#e8b7c4; }
+.journey-connector { width:24px; position:relative; flex:0 0 24px; }
+.journey-connector::after { content:"→"; position:absolute; inset:0; display:grid; place-items:center; color:var(--accent); font-weight:900; }
+.origin-card { display:grid; grid-template-columns:.7fr 1.3fr; gap:34px; padding:26px 30px; border:1px solid var(--line); border-radius:22px; background:rgba(255,255,255,.58); }
+.origin-card h2 { margin:0; font-size:1.9rem; }
+.origin-copy p { margin:0 0 9px; color:var(--muted); }
+.origin-copy p:last-child { margin-bottom:0; color:var(--text); }
+.journey-next { display:flex; justify-content:flex-end; gap:16px; align-items:center; margin-top:20px; font-size:.9rem; }
+.journey-next span { color:var(--muted); }
+.journey-next a { text-decoration:none; color:var(--accent); font-weight:800; }
+
+@media (max-width: 980px) {
+ .home-main, .journey-main { align-items:flex-start; }
+ .home-shell { grid-template-columns:1fr; padding-top:48px; }
+ .home-intro { max-width:760px; }
+ .journey-title { grid-template-columns:1fr; }
+ .journey-map { overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; }
+ .journey-node { flex:0 0 210px; scroll-snap-align:start; }
+ .origin-card { grid-template-columns:1fr; }
+}
+
+@media (max-width: 900px) {
+ .nav-wrap { align-items:flex-start; flex-direction:column; gap:8px; padding-top:10px; padding-bottom:10px; }
+ .nav-links { display:flex; width:100%; overflow-x:auto; flex-wrap:nowrap; justify-content:flex-start; padding-bottom:2px; scrollbar-width:none; }
+ .nav-links::-webkit-scrollbar { display:none; }
+ .nav-links a { white-space:nowrap; background:rgba(255,255,255,.5); }
+ .home-main, .journey-main { min-height:auto; }
+}
+
+@media (max-width: 560px) {
+ .home-shell, .journey-shell { padding-top:30px; padding-bottom:30px; }
+ .journey-preview { padding:20px; border-radius:22px; }
+ .preview-heading { align-items:start; flex-direction:column; gap:6px; }
+ .preview-note { display:none; }
+ .storyline-item { grid-template-columns:38px 1fr 22px; padding:12px 10px; }
+ .story-content small { font-size:.78rem; }
+ .journey-title { margin-bottom:26px; }
+ .origin-card { padding:22px; }
+ .journey-next { justify-content:flex-start; flex-wrap:wrap; }
+}
+
+
+
+.caig-photo {
+ margin: 0 0 28px;
+ border-radius: 24px;
+ overflow: hidden;
+ border: 1px solid var(--line);
+ box-shadow: var(--shadow);
+ background: var(--surface);
+}
+.caig-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.caig-photo figcaption { padding: 14px 18px 16px; color: var(--muted); font-size: .9rem; }
+.testimonial-card {
+ margin-top: 30px;
+ padding: 30px;
+ border-radius: 24px;
+ background: linear-gradient(135deg, rgba(139,31,58,.08), rgba(255,253,249,.95));
+ border: 1px solid rgba(139,31,58,.18);
+ box-shadow: var(--shadow);
+}
+.testimonial-card .quote-mark { font-size: 3.5rem; line-height: .8; color: var(--accent); font-family: Georgia, serif; }
+.testimonial-card blockquote { margin: 12px 0 14px; font-size: 1.22rem; line-height: 1.6; font-weight: 650; letter-spacing: -.015em; }
+.testimonial-card .attribution { color: var(--muted); margin: 0 0 18px; }
+.testimonial-actions { display:flex; gap:12px; flex-wrap:wrap; }
+@media (max-width: 760px) {
+ .testimonial-card { padding: 22px; }
+ .testimonial-card blockquote { font-size: 1.08rem; }
+}
+
+.wsd-photo {
+ margin: 0 0 28px;
+ border-radius: 24px;
+ overflow: hidden;
+ border: 1px solid var(--line);
+ box-shadow: var(--shadow);
+ background: var(--surface);
+}
+.wsd-photo img {
+ width: 100%;
+ aspect-ratio: 16 / 9;
+ object-fit: cover;
+ object-position: center 38%;
+}
+.wsd-photo figcaption {
+ padding: 14px 18px 16px;
+ color: var(--muted);
+ font-size: .9rem;
+}
+.route-strip {
+ display:grid;
+ grid-template-columns:1fr 54px 1fr;
+ align-items:stretch;
+ gap:14px;
+ margin:26px 0 8px;
+}
+.route-stop {
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:20px;
+}
+.route-stop .meta {
+ color:var(--accent);
+ text-transform:uppercase;
+ letter-spacing:.1em;
+ font-size:.72rem;
+ font-weight:850;
+}
+.route-stop h3 {
+ margin:7px 0 6px;
+ font-size:1.35rem;
+}
+.route-stop p {
+ margin:0;
+ color:var(--muted);
+ font-size:.95rem;
+}
+.route-arrow {
+ display:grid;
+ place-items:center;
+ color:var(--accent);
+ font-size:1.6rem;
+ font-weight:900;
+}
+@media (max-width: 680px) {
+ .route-strip { grid-template-columns:1fr; }
+ .route-arrow { transform:rotate(90deg); min-height:24px; }
+}
+
+.wsd-intro-grid {
+ display:grid;
+ grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+ gap:34px;
+ align-items:start;
+ margin-bottom:12px;
+}
+.wsd-portrait {
+ margin:0;
+ border-radius:22px;
+ overflow:hidden;
+ border:1px solid var(--line);
+ background:var(--surface);
+ box-shadow:var(--shadow);
+}
+.wsd-portrait img {
+ width:100%;
+ height:auto;
+ display:block;
+ object-fit:contain;
+}
+.wsd-portrait figcaption {
+ padding:12px 14px 14px;
+ color:var(--muted);
+ font-size:.88rem;
+ line-height:1.5;
+}
+.wsd-intro-grid > div { min-width: 0; }
+.wsd-intro-grid h2 { margin-top: 0; }
+@media (max-width:760px) {
+ .wsd-intro-grid { grid-template-columns:1fr; }
+ .wsd-portrait { max-width:420px; margin-inline:auto; }
+}
+
+
+.vsk-inline {
+ margin: 0 0 8px !important;
+ color: var(--accent);
+ font-size: .74rem;
+ font-weight: 850;
+ letter-spacing: .12em;
+ text-transform: uppercase;
+}
+
+
+
+/* Overseas chapter: presentation artefact */
+.overseas-artefact { max-width: 560px; margin: 24px auto; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.overseas-artefact img { display: block; width: 100%; height: auto; }
+.overseas-artefact figcaption { padding: 12px 16px 14px; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+
+/* Responsive navigation: all five pages stay visible without horizontal scrolling. */
+@media (max-width: 900px) {
+  .nav-wrap { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 20px; }
+  .nav-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 4px; overflow: visible; padding-bottom: 0; }
+  .nav-links a { display: block; text-align: center; white-space: nowrap; padding: 7px 4px; min-width: 0; }
+}
+@media (max-width: 560px) {
+  .nav-wrap { padding: 8px 14px; gap: 6px; }
+  .nav-links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .nav-links a { font-size: .85rem; padding: 7px 4px; }
+}
+
+
+/* Previous and next chapter navigation */
+.chapter-footer { padding: 26px 0 34px; }
+.chapter-footer .footer-note { margin: 0 0 16px; font-size: .9rem; }
+.chapter-nav { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.chapter-nav a { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 84px; padding: 13px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--accent); text-decoration: none; transition: border-color .15s, background .15s; }
+.chapter-nav a:hover { border-color: var(--accent); background: var(--surface-2); }
+.chapter-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chapter-nav .chapter-direction { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.chapter-nav .chapter-name { font-weight: 750; line-height: 1.35; overflow-wrap: anywhere; }
+.chapter-nav .chapter-prev { grid-column: 1; text-align: left; }
+.chapter-nav .chapter-next { grid-column: 2; text-align: right; }
+@media (max-width: 600px) {
+  .chapter-footer { padding: 20px 0 26px; }
+  .chapter-nav { gap: 8px; }
+  .chapter-nav a { min-height: 78px; padding: 10px 11px; }
+  .chapter-nav .chapter-name { font-size: .87rem; }
+  .chapter-nav .chapter-direction { font-size: .72rem; }
+}
+
+/* Full chapter titles in primary navigation */
+.nav-wrap .brand { flex-shrink: 0; }
+.nav-links a { white-space: nowrap; }
+@media (max-width: 980px) {
+  .nav-wrap { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-start; width: 100%; gap: 4px; overflow: visible; }
+  .nav-links a { white-space: normal; max-width: 100%; padding: 6px 9px; text-align: left; font-size: .85rem; }
+}
+</style></head>
+<body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html">Xuan Min <span>Oh</span></a><nav aria-label="Primary navigation" class="nav-links"><a href="index.html">Home</a><a href="stepping-up.html">Stepping Up</a><a href="work.html">Learning Beyond the Classroom</a><a aria-current="page" href="borders.html">Stepping Beyond Borders</a><a href="looking-forward.html">Looking Forward</a></nav></div></header>
+<main id="content"><section class="story-hero"><div class="container"><div class="eyebrow">Chapter 03 · Global learning</div><h1>Stepping Beyond Borders</h1></div></section>
+<section class="section"><div class="container story-grid" style="grid-template-columns:1fr;max-width:900px">
+<div>
+<div class="story-block">
+<h2>Taking the first step — Danang</h2>
+<p>My first overseas experience in university was an Industry-Based Study Programme (IBSP) in Danang, Vietnam. I signed up because I wanted to make the most of my university experience and try something outside my usual routine. As a Business Analytics major, I was interested in the programme because it would allow me to develop my Python skills in data analytics. I was also excited about the opportunity to visit Vietnam, a country I had never been to before.</p>
+<p>I had originally signed up with a friend, but he was unable to go at the last minute because of internship commitments. As an introvert, I generally felt more comfortable around people I already knew, so going on the trip without my friend was a step outside my comfort zone. Despite this, I decided to go ahead with the trip.</p>
+<p>When I first met the other students taking part in the programme at Changi Airport, it felt a little awkward not knowing anyone. Being overseas together encouraged me to step outside my comfort zone and make an effort to get to know them. As the trip progressed, I became more comfortable around them and enjoyed getting to know new people while exploring an unfamiliar country together.</p>
+<div class="callout"><strong>The first shift:</strong> I realised that I did not have to wait for someone familiar to pursue an experience I wanted.</div>
+</div>
+<div class="story-block">
+<h2>Seeking more overseas experiences</h2>
+<p>My experience in Danang made me appreciate the value of learning beyond Singapore. Being immersed in a different environment gave me the opportunity to experience another culture, broaden my perspectives and learn through experiences that I would not ordinarily encounter in Singapore.</p>
+<p>This encouraged me to sign up for another IBSP, this time in Hanoi. The programme focused on Business Intelligence, covering areas which were relevant to my major.</p>
+<p>While I signed up for this trip with my friends, I also had opportunities to work with other students for a project and make new friends. It was also interesting to experience a different side of Vietnam, with Hanoi feeling noticeably more fast-paced than Danang.</p><figure class="overseas-artefact"><img alt="Group outing with fellow IBSP participants in Hanoi" height="960" src="assets/hanoi-ibsp-outing.jpg" width="1280"/><figcaption>Exploring Hanoi with fellow IBSP participants outside class.</figcaption></figure>
+<p>While both my experiences in Vietnam were through IBSPs, my next overseas programme offered a different approach to learning. To fulfil the university's Global Learning requirement, I chose to participate in the Impact Startup Challenge (ISC) in Chongqing, China.</p>
+<p>While the IBSPs were largely classroom-based, the ISC took a more hands-on approach to learning. We visited local businesses, conducted market research and validated our business idea through street interviews before pitching to a panel of judges. Conducting street interviews in a foreign country was something I had never done before, and the experience helped me become more confident in engaging with others.</p>
+<figure class="overseas-artefact">
+<img alt="Presenting a business proposal during the Impact Startup Challenge in Chongqing" height="1638" src="assets/chongqing-isc-presentation.webp" width="2048"/>
+<figcaption>Presenting our business proposal to a panel of judges during the Impact Startup Challenge in Chongqing.</figcaption>
+</figure>
+<p>It was also my first time visiting China, and I found it interesting how culturally different it was from Singapore despite sharing Mandarin as a common language.</p>
+</div>
+<div class="story-block">
+<p class="vsk-inline">VSK · Resilience &amp; Adaptability</p>
+<h2>Going further on my own — Taipei</h2>
+<p>Having heard positive experiences from friends who had gone on overseas exchanges and summer school programmes, I wanted to experience studying abroad for myself. Many described it as a once-in-a-lifetime university experience. As I was approaching my final year, I realised that this was likely my last opportunity to do so.</p>
+<p>My previous overseas experiences gave me some confidence in pursuing this opportunity. Although it was a relatively spontaneous decision, I wanted to make the most of my remaining time in university, so I took a leap of faith and signed up for an overseas summer programme. The programme was held at the National Taipei University of Business (NTUB), where I learnt about the international marketing strategies of Taiwanese companies.</p>
+<p>I signed up on my own and later found a few other SUSS students attending the programme. However, as we were travelling on different dates, I ended up flying to Taipei alone. Unlike my previous school-organised trips, I had to arrange my own accommodation and manage my daily life independently.</p>
+<p>My first day in Taipei was particularly challenging. I got lost navigating Taipei Main Station on my way to the hotel and struggled with traditional Chinese characters when shopping or ordering food. After struggling with these everyday activities, I began to feel homesick and questioned whether I had made the right decision to pursue summer school on my own.</p>
+<p>With encouragement from my family, I decided to give the experience a chance. I kept an open mind, did more research when I was unsure and made an effort to explore rather than overthink. Over the next few days, I settled into life in Taipei and became more comfortable managing my daily routine. I began running errands such as doing my laundry at a local laundromat and exploring the city on my own.</p>
+<p>Beyond what I learnt in the classroom, summer school gave me the opportunity to experience everyday life as a student in another country. It broadened my horizons and gave me many fond memories. What began with uncertainty eventually became one of the best decisions I made during university.</p>
+<figure class="overseas-artefact">
+<img alt="Friends posing with signs after an escape room in Taipei" height="1200" src="assets/taipei-escape-room.jpeg" width="1600"/>
+<figcaption>Escape room outing with friends during summer school in Taipei.</figcaption>
+</figure>
+<div class="callout"><strong>What changed:</strong> I learnt that I did not need to have everything figured out before taking the first step. It was better to try, stumble and adapt along the way than to let uncertainty stop me from trying at all.</div>
+</div>
+<div class="story-block">
+<h2>What stepping beyond borders changed for me</h2>
+<p>Looking back at my overseas experiences, each challenged me in different ways. From joining the Danang programme without my friend, to conducting street interviews in Chongqing and living independently in Taipei, I gradually became more comfortable stepping into unfamiliar situations and adapting to them.</p>
+<p>These experiences also broadened my perspectives through exposure to different cultures, ways of life and learning environments. They made me appreciate how much there is to experience and learn beyond Singapore.</p>
+<p>Moving forward, whether in my professional or personal life, I want to remain open to unfamiliar opportunities rather than let uncertainty discourage me. I may not always know what to expect, but I have greater confidence in my ability to adapt and work through challenges as they arise.</p>
+</div>
+</div>
+</div></section></main>
+<footer class="footer chapter-footer"><div class="container"><p class="footer-note">The final chapter connects leadership, work and overseas learning into one evolving identity.</p><nav aria-label="Chapter navigation" class="chapter-nav"><a class="chapter-prev" href="work.html" rel="prev"><span class="chapter-direction">← Previous</span><span class="chapter-name">Learning Beyond the Classroom</span></a><a class="chapter-next" href="looking-forward.html" rel="next"><span class="chapter-direction">Next →</span><span class="chapter-name">Looking Forward</span></a></nav></div></footer><script>
+const year = document.querySelector('[data-year]');
+if (year) year.textContent = new Date().getFullYear();
+
+</script></body></html>
